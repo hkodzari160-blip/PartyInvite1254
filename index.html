@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>دعوت به جشن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+           font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+            background: linear-gradient(135deg, #f8e8ee, #fff8f0);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 520px;
+            background: white;
+            border-radius: 30px;
+            padding: 30px 25px;
+            text-align: center;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .title {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .photo {
+            width: 230px;
+            height: 230px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 7px solid white;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .message {
+            font-size: 18px;
+            line-height: 2;
+            color: #444;
+            margin: 25px 0;
+        }
+
+        .info {
+            background: #faf5f7;
+            border-radius: 20px;
+            padding: 18px;
+            margin-top: 20px;
+            text-align: right;
+        }
+
+        .info p {
+            margin: 12px 0;
+            font-size: 16px;
+        }
+
+        .footer {
+            margin-top: 25px;
+            color: #777;
+            font-size: 14px;
+        }
+#countdown {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+#countdown div {
+    background: #faf5f7;
+    border-radius: 15px;
+    padding: 12px;
+    min-width: 70px;
+}
+
+#countdown span {
+    display: block;
+    font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+#countdown small {
+    color: #777;
+}
+.map-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 25px;
+    background: #333;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.map-button:hover {
+    transform: scale(1.05);
+}
+.music-box {
+    margin: 20px 0;
+}
+
+.music-box button {
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+}
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <div class="title">
+            🎉 دعوت به جشن 🎉
+        </div>
+
+        <div class="subtitle">
+            با افتخار از شما دعوت می‌کنیم
+        </div>
+
+        <img
+            class="photo"
+          src="photo.jpg"
+            alt="صاحب جشن"
+        >
+
+        <div class="message">
+            مراسم جشنی بر پا کرده ایم.حضور شما در این جشن<br>
+            باعث شادی و خاطره‌ای زیبا برای ما خواهد شد ❤️
+        </div>
+
+        <div class="info">
+
+            <p>
+                📅 <strong>تاریخ:</strong>
+                1405/06/12
+            </p>
+
+            <p>
+                🕐 <strong>ساعت:</strong>
+                19:۰۰تا 23:00
+            </p>
+
+            <p>
+                📍 <strong>مکان:</strong>
+                مکان -اراک میدان امام تالار ایرانیان</br> به صرف شیرینی وشام
+            </p>
+<a
+    class="map-button"
+    href="https://www.google.com/maps/search/?api=1&query= مکان -اراک میدان امام تالار ایرانیان</br> به صرف شیرینی وشام"
+    target="_blank"
+>
+    📍 مشاهده مسیر
+</a>
+        </div>
+<div class="music-box">
+    <button onclick="toggleMusic()" id="musicButton">
+        🎵 پخش آهنگ
+    </button>
+
+    <audio id="music" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+    
+
+
+        <div class="footer">
+            💌 منتظر دیدار شما هستیم
+        </div>
+
+    </div>
+
+<script>
+    const music = document.getElementById("music");
+    const musicButton = document.getElementById("musicButton");
+
+    function toggleMusic() {
+        if (music.paused) {
+            music.play();
+            musicButton.textContent = "⏸️ توقف آهنگ";
+        } else {
+            music.pause();
+            musicButton.textContent = "🎵 پخش آهنگ";
+        }
+    }
+</script>
+ <audio id="music" autoplay loop>
+        <source src="{{ url_for( filename='music.mp3') }}" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const music = document.getElementById("music");
+
+        window.addEventListener("load", () => {
+            music.play().catch(() => {});
+        });
+    </script>
+</body>
+</html>
